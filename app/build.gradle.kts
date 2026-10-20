@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id("com.google.gms.google-services") version "4.5.0"
-    id("io.github.mujtabaishaq5.elpl") version "1.0.13" // This plugin is not yet available, pending approval from Gradle.
+    id("io.github.mujtabaishaq5.elpl") version "1.0.14"
 }
 
 android {
