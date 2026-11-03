@@ -13,11 +13,11 @@ use com.android.billingclient.api.PendingPurchasesParams
 use com.android.billingclient.api.BillingResult
 use com.android.billingclient.api.PurchasesUpdatedListener
 use com.android.billingclient.api.BillingFlowParams
-use com.android.billingclient.api.BillingFlowParams$ProductDetailsParams
+use com.android.billingclient.api.BillingFlowParams.ProductDetailsParams
 use com.android.billingclient.api.ProductDetails
 use com.android.billingclient.api.ProductDetailsResponseListener
 use com.android.billingclient.api.QueryProductDetailsParams
-use com.android.billingclient.api.QueryProductDetailsParams$Product
+use com.android.billingclient.api.QueryProductDetailsParams.Product
 use com.android.billingclient.api.QueryProductDetailsResult
 use com.android.billingclient.api.Purchase
 use com.android.billingclient.api.AcknowledgePurchaseParams
@@ -31,7 +31,7 @@ use com.google.android.gms.tasks.OnSuccessListener
 use com.google.android.material.dialog.MaterialAlertDialogBuilder
 use io.github.muddz.styleabletoast.StyleableToast
 
-class MainActivity extends AppCompatActivity implements View$OnClickListener, PurchasesUpdatedListener, BillingClientStateListener, ProductDetailsResponseListener, OnSuccessListener<AppUpdateInfo>{
+class MainActivity extends AppCompatActivity implements View.OnClickListener, PurchasesUpdatedListener, BillingClientStateListener, ProductDetailsResponseListener, OnSuccessListener<AppUpdateInfo>{
 
     public let billingClient: BillingClient
     public let donationProductId: String be "donate_coffee" // Google in-app product ID
