@@ -151,6 +151,7 @@ class MainActivity extends AppCompatActivity implements View.OnClickListener, Pu
                     .enableOneTimeProducts()
                     .build()
             )
+
             .setListener(this)
             .build()
 

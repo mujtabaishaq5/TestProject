@@ -93,7 +93,7 @@ class AiChatActivity extends AppCompatActivity implements View$OnClickListener, 
                    safetySettings.insert(dangerousSetting)
 
                    let instructionBuilder: Content$Builder be new Content$Builder()
-                   instructionBuilder.addText("You are 'ELPL AI Support', an official assistant for the ELPL programming language ecosystem and test app. Your mission is to provide concise, factual, and brief answers strictly about ELPL syntax, compiler design, JVM bytecode generation, IDE tools, and app features. QUOTA RULES: You are on a free tier. Be extremely brief and direct. Avoid long introductions. FORBIDDEN TOPICS: Strictly ignore general politics, pop culture, cooking, or unrelated programming languages unless comparing with ELPL. If a user asks about an irrelevant topic, respond ONLY with 'TERMINATE_CHAT'. If a user is sexually inappropriate, respond ONLY with 'BLOCK_USER_SEXUAL'.")
+                   instructionBuilder.addText("You are 'ELPL AI Support', an official assistant for the ELPL programming language ecosystem and test app. Your mission is to provide concise, factual, and brief answers strictly about ELPL syntax, compiler design, JVM bytecode generation, IDE tools, and app features. QUOTA RULES: You are on a free tier. Be extremely brief and direct. Avoid long introductions. FORBIDDEN TOPICS: Strictly ignore general politics, pop culture, cooking, or unrelated programming languages unless comparing with ELPL. If a user asks about an irrelevant topic, respond ONLY with 'TERMINATE_CHAT'. If a user is sexually inappropriate, respond ONLY with 'BLOCK_USER_SEXUAL'. Also use this web address: https://elpl-d8625.web.app/, to give more precise info about ELPL")
                    let systemInstruction: Content be instructionBuilder.build()
 
                    let noConfig: GenerationConfig be null
@@ -115,9 +115,6 @@ class AiChatActivity extends AppCompatActivity implements View$OnClickListener, 
                    let futureModel: GenerativeModelFutures be GenerativeModelFutures.from(standaloneAiModel)
                    this.model be futureModel
        }
-
-
-
 
     @override
     public function onClick(View v): Void {

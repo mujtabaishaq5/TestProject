@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id("com.google.gms.google-services") version "4.5.0"
-    id("io.github.mujtabaishaq5.elpl") version "1.0.14"
+    id("io.github.mujtabaishaq5.elpl") version "1.0.17"
 }
 
 android {
@@ -32,7 +32,7 @@ android {
         minSdk = 24
         targetSdk = 37
         versionCode = 20
-        versionName = "4.4.0"
+        versionName = "4.4.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
