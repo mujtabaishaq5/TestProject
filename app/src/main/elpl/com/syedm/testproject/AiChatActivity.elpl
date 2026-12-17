@@ -174,25 +174,40 @@ class AiChatActivity extends AppCompatActivity implements View$OnClickListener, 
               // 4. Safely push the UI update back to Android's main loop
               this.mainHandler.post(this)
 
-          } catch t {
-              // 1. Extract the string message from the Throwable
-              let rawMsg: String be t.getMessage()
+      } catch t {
+          let rawMsg: String be t.getMessage()
+          let exName: String be t.getClass().getName().toLowerCase()
 
-              // 2. Use standard if-flow since it handles comparison jumps natively
-              let errorMsg: String be ""
-              if (rawMsg not equal to null) then {
-                  errorMsg be rawMsg.toLowerCase()
-              }
-
-              if (errorMsg.contains("429") or errorMsg.contains("quota") or errorMsg.contains("exhausted")) then {
-                  this.callbackErrorMsg be "ELPL AI is experiencing high traffic. Please wait."
-              } otherwise {
-                  this.callbackErrorMsg be "Unable to connect. Please check your internet connection."
-              }
-
-              this.uiTaskType be 4
-              this.mainHandler.post(this)
+          let errorMsg: String be ""
+          if (rawMsg not equal to null) then {
+              errorMsg be rawMsg.toLowerCase()
           }
+
+          let isRateLimit: Boolean be errorMsg.contains("429") or errorMsg.contains("quota") or errorMsg.contains("exhausted")
+          let isNetworkIssue: Boolean be errorMsg.contains("unable to resolve host")
+              or errorMsg.contains("no address associated with hostname")
+              or errorMsg.contains("network is unreachable")
+              or errorMsg.contains("connection refused")
+              or errorMsg.contains("connection reset")
+              or errorMsg.contains("connection timed out")
+              or errorMsg.contains("sockettimeout")
+              or errorMsg.contains("unknownhost")
+              or errorMsg.contains("ioexception")
+              or exName.contains("unknownhostexception")
+              or exName.contains("sockettimeoutexception")
+              or exName.contains("connectexception")
+
+          if (isRateLimit) then {
+              this.callbackErrorMsg be "ELPL AI is experiencing high traffic. Please wait."
+          } otherwise if (isNetworkIssue) then {
+              this.callbackErrorMsg be "Unable to connect. Please check your internet connection."
+          } otherwise {
+              this.callbackErrorMsg be "Something went wrong. Please try again later."
+          }
+
+          this.uiTaskType be 4
+          this.mainHandler.post(this)
+      }
       }
   }
 
